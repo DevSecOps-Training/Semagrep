@@ -18,9 +18,9 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
-          fetch-depth: 0   # REQUIRED for PR + Quality Gate accuracy
+          fetch-depth: 0   # REQUIRED for branch & PR analysis
 
-      # 2️⃣ Run SonarCloud scan (ALL properties inline)
+      # 2️⃣ SonarCloud scan (ALL properties inline)
       - name: SonarCloud Scan
         uses: SonarSource/sonarcloud-github-action@v2
         env:
@@ -28,7 +28,7 @@ jobs:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
         with:
           args: >
-            -Dsonar.organization=jitu234392
+            -Dsonar.organization=sonarcloudqualitycheck
             -Dsonar.projectKey=jitu234392_sonarcloud
             -Dsonar.projectName=sonarcloud-demo
             -Dsonar.sources=.
