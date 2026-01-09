@@ -31,5 +31,3 @@ dvwaSourceHtmlEcho( $page );
 
 
 
-
-
